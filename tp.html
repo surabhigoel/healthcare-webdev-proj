@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Form Validation</title>
+
+    
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#myForm").submit(function(event) {
+
+                event.preventDefault();
+
+                var name = $("#name").val();
+                var email = $("#email").val();
+                var password = $("#password").val();
+                var phone = $("#phone").val();
+
+                if (name == "") {
+                    alert("Please enter your name.");
+                    return;
+                }
+
+                if (email == "") {
+                    alert("Please enter your email.");
+                    return;
+                }
+
+                if (password == "") {
+                    alert("Please enter your password.");
+                    return;
+                }
+
+                if (password.length < 6) {
+                    alert("Password must contain at least 6 characters.");
+                    return;
+                }
+                if(phone == ""){
+                    alert("Please enter phone number");
+                    return;
+
+                }
+                
+                if(phone.length < 10){
+                    alert("Phone number must be greater than 10");
+                }
+
+                alert("Form submitted successfully!");
+
+            });
+
+        });
+    </script>
+</head>
+
+<body>
+
+    <h2>Student Registration Form</h2>
+
+    <form id="myForm">
+
+        <label>Name:</label>
+        <input type="text" id="name">
+        <br><br>
+
+        <label>Email:</label>
+        <input type="text" id="email">
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" id="password">
+        <br><br>
+
+        <label>Phone:</label>
+        <input type = "phone" id="phone">
+        <br><br>
+
+        <input type="submit" value="Register">
+
+    </form>
+
+</body>
+</html>
